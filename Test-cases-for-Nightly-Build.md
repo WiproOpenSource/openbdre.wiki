@@ -27,21 +27,20 @@ b)If the deployment fails, check the logs and make sure the deploy scripts are w
 a)Once the job deployment is successful for a given job, click on the execute button against each job to make sure the job is launched successfully (check both oozie and stand alone jobs)
 
 #####RDBMS Ingestion (with data load enabled)
-a)Create the job from Data Ingestion -> Import from RDBMS. Check if the file exported from RDBMS table is                    
-registered in BDRE metadata's file table.
+a)Create the job from Data Ingestion -> Import from RDBMS. Input all the database credentials etc. and choose a table from the listed ones and choose a few columns and select the corresponding data types and try with different increment modes. Check if the file exported from RDBMS table is registered in BDRE metadata's file table.
 
-b)Check if tables are created and populated in raw and base (or corresponding) databases in hive
+b)Once the import is done, launch the data load job and check if tables are created and populated in raw and base (or corresponding) databases in hive.
 	
 #####Data Load
-a)Try loading data into hive from Delimited,Json,XML,Mainframe formats under Data Ingestion-> Load File in Hive
+a)Create an upstream job which gives a file or batch to this data load job. File can be a json/XML/Delimited/Mainframe. Try loading data into hive from the above different formats under Data Ingestion-> Load File in Hive
 
-b)Verify the corresponding table partitions from hive
+b)Verify the corresponding table partitions from hive. Repeat the job with different input file/batch to observe the incremental load of data through different partitions.
 	
 #####Web crawler
-a)Test the output in HDFS under the configured directory.
+a)Provide a URL to crawl and choose the output HDFS directory while creating the job under Data Ingestion -> Web Crawl & Ingest. Run the job and test the output in HDFS under the configured directory.
 	
 #####Monitor Directory & Ingestion
-a)Test the output in HDFS under the configured directory.
+a)Provide the local directory to be monitored on and provide the output HDFS directory while creating the job under Data Ingestion -> Monitor Directory & Ingest. Run the job & test the output in HDFS under the configured directory as data in local keeps getting added to HDFS and check in BDRE metadata File table whether the files are registered or not.
 	
 #####Test data generation
 a)Configure the job with different datatypes like date,string,number with multiple columns and check if the order of columns is maintained in the final HDFS file.
@@ -49,9 +48,11 @@ a)Configure the job with different datatypes like date,string,number with multip
 #####Data Quality
 a)Ensure drools is setup and corresponding rule is created.
 
-b)Ensure the good file is registered in the file table, if DQ succeeded.
+b)Create the job under Data Ingestion -> New DQ Job, by providing the necessary rule credentials, package and other configuration like threshold. Run the job and ensure the good file is registered in the file table, if DQ succeeded.
 
 c)Also make sure Process-Logs are registered for this DQ job
 	
 #####Twitter ingestion
-a)Ensure that files are being registered in the file table as the Flume Twitter Ingestion keeps running.
+a)Create the job under Data Ingestion -> Ingest From Streams. Choose Source as Twitter, channel as Memory, Sink as HDFS. Also input your Twitter security token information while configuring the job. if you do not have the required security tokens, you may get a copy of them here: https://apps.twitter.com
+
+b)Ensure that files are being registered in the BDRE metadata File table as the Flume Twitter Ingestion keeps running.
