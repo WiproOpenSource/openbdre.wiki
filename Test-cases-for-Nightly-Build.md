@@ -1,10 +1,10 @@
 #####App Store
 a)Go to the  Job Management -> App store. Go to any desired domain and choose any app, click to install the app. Once it shows the message that 'App installed successfully', verify that the new job is registered properly in BDRE metadata. 
 
-b)Also you may check in the ${user.home}/bdre-wfd/ (Eg: /home/cloudera/bdre-wfd) to verify whether the corresponding app content have been copied successfully or not.
+b)Also you may check in the ${user.home}/bdre-wfd/ (Eg: /home/cloudera/bdre-wfd) to verify whether the corresponding app content has been copied successfully or not.
 
 #####Job export
-a)Go to Job Definitions -> Processes and choose a process and click on the 'export' button against each process.
+a)Go to Metadata management -> Job Definitions -> Processes and choose a process and click on the 'export' button against each process.
 
 b)Choose Download zip option and verify that the download is successful and the downloaded zip contains process json and any related content.
 
