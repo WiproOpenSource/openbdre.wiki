@@ -1,10 +1,12 @@
 #####RDBMS Ingestion (with data load enabled)
 a)Create the job from Data Ingestion -> Import from RDBMS. Check if the file exported from RDBMS table is                    
 registered in BDRE metadata's file table.
+
 b)Check if tables are created and populated in raw and base (or corresponding) databases in hive
 	
 #####Data Load
 a)Try loading data into hive from Delimited,Json,XML,Mainframe formats under Data Ingestion-> Load File in Hive
+
 b)Verify the corresponding table partitions from hive
 	
 #####Web crawler
@@ -18,7 +20,9 @@ a)Configure the job with different datatypes like date,string,number with multip
 	
 #####Data Quality
 a)Ensure drools is setup and corresponding rule is created.
+
 b)Ensure the good file is registered in the file table, if DQ succeeded.
+
 c)Also make sure Process-Logs are registered for this DQ job
 	
 #####Twitter ingestion
@@ -26,11 +30,14 @@ a)Ensure that files are being registered in the file table as the Flume Twitter 
 
 #####App Store
 a)Go to the  Job Management -> App store. Go to any desired domain and choose any app, click to install the app. Once it shows the message that 'App installed successfully', verify that the new job is registered properly in BDRE metadata. 
+
 b)Also you may check in the ${user.home}/bdre-wfd/ (Eg: /home/cloudera/bdre-wfd) to verify whether the corresponding app content have been copied successfully or not.
 
 #####Job export
 a)Go to Job Definitions -> Processes and choose a process and click on the 'export' button against each process.
+
 b)Choose Download zip option and verify that the download is successful and the downloaded zip contains process json and any related content.
+
 c)In the export screen, instead of Download zip, choose 'Export to App Store' and verify that on clicking it, an entry is made in Job Management -> App Deployment page against the current app. You may also login as admin and check whether merge and reject are working properly
 
 #####Job import
@@ -38,10 +45,12 @@ a)Download the zip of any app by exporting it (you may try to obtain the zip fro
 
 #####Workflow Creator
 a)Navigate to Metadata management -> Job Definitions -> Workflow Creator and try to create a workflow graphically. Add different sub processes of different kinds like Hive, Map reduce, Shell, Spark, R etc. and configure each job by providing   properties. Make sure the job is created successfully in the process page.
+
 b)After creating the workflow, go to the process page and click on the 'display' button to check the process pipeline, followed by oozie xml and diagram.
 
 #####Process Deployment
 a)Choose any process from the process page and click on the deploy button. Then, either navigate to Job Management -> Process Deployment and ensure a new record is added to the queue, or make sure the deploy status of the process in the process page keeps updating till the job is successfully deployed.
+
 b)If the deployment fails, check the logs and make sure the deploy scripts are working properly for different types of jobs.
 
 #####Process Execution
