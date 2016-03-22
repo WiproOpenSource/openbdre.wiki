@@ -25,4 +25,13 @@ registered in BDRE metadata's file table.
 	a)Ensure that files are being registered in the file table as the Flume Twitter Ingestion keeps running.
 
 8) App Store
-        a)Go to the  Job Management -> App store. Go to any desired domain and choose any app, click to install the app. Once it shows the message that 'App installed successfully', verify that the new job is registered properly in BDRE metadata. Also you may check in the 
+        a)Go to the  Job Management -> App store. Go to any desired domain and choose any app, click to install the app. Once it shows the message that 'App installed successfully', verify that the new job is registered properly in BDRE metadata. 
+        b)Also you may check in the ${user.home}/bdre-wfd/ (Eg: /home/cloudera/bdre-wfd) to verify whether the corresponding app content have been copied successfully or not.
+
+9) Job export
+        a)Go to Job Definitions -> Processes and choose a process and click on the 'export' button against each process.
+        b)Choose Download zip option and verify that the download is successful and the downloaded zip contains process json and any related content.
+        c)In the export screen, instead of Download zip, choose 'Export to App Store' and verify that on clicking it, an entry is made in Job Management -> App Deployment page against the current app. You may also login as admin and check whether merge and reject are working properly
+
+10) Job import
+        a) Download the zip of any app by exporting it (you may try to obtain the zip from a different environment) and navigate to Job management -> Job Import Wizard, 
