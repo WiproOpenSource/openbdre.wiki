@@ -22,7 +22,7 @@ While installing a plugin, BDRE scans this table to get the information regardin
 
 ##### Structure of the plugin descriptor:
 
-        {
+      {
 	"plugin-details": {
 		"plugin-name": "teradata"
 	},
@@ -72,4 +72,4 @@ While installing a plugin, BDRE scans this table to get the information regardin
 
 	},
 	"uninstall": {}
-}
+      }
