@@ -30,9 +30,9 @@ While installing a plugin, BDRE scans this table to get the information regardin
 		"dependency1": "minimal BDRE"
 	},
 	"plugin-config": {
-		"wfd-jsp-frag": "md-ui/jsps/views/xx",
-		"deploy-script": "~/bdre/bdre-scripts/deployment/deploy-script.sh",
-		"exec-script": "~/bdre/bdre-scripts/execution/exec-script.sh"
+		"wfd-jsp-frag": "md-ui/jsps/views/teradata.jsp",
+		"deploy-script": "~/bdre/bdre-scripts/deployment/teradata-deploy-script.sh",
+		"exec-script": "~/bdre/bdre-scripts/execution/teradata-exec-script.sh"
 	},
 	"install": {
 		"fs": [{
