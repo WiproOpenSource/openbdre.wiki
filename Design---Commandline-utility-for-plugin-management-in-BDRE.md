@@ -44,13 +44,13 @@ While installing a plugin, BDRE scans this table to get the information regardin
 		}, {
 			"action": "FILECOPY",
 			"src": "somefile/in/the/plugin/archive2",
-			"dest": "ud-ui/jsps/views/xx2",
+			"dest": "~/bdre/bdre-scripts/deployment/",
 			"chmod": "666",
 			"replace": false
 		}, {
 			"action": "FILECOPY",
 			"src": "somefile/in/the/plugin/archive3",
-			"dest": "ud-ui/jsps/views/xx3",
+			"dest": "~/bdre/bdre-scripts/execution/",
 			"chmod": "666",
 			"replace": false
 		}],
