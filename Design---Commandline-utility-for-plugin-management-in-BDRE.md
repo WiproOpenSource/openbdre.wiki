@@ -22,7 +22,7 @@ While installing a plugin, BDRE scans this table to get the information regardin
 
 ##### Structure of the plugin descriptor:
 
-{
+        {
 	"plugin-details": {
 		"plugin-name": "teradata"
 	},
@@ -33,7 +33,6 @@ While installing a plugin, BDRE scans this table to get the information regardin
 		"wfd-jsp-frag": "somefile/in/the/plugin/archive",
 		"deploy-script": "somefile/in/the/plugin/archive",
 		"exec-script": "somefile/in/the/plugin/archive"
-
 	},
 	"install": {
 		"fs": [{
