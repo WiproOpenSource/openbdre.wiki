@@ -2,14 +2,14 @@ BDRE as it ships currently will be called 'minimal BDRE'. And all feature additi
 
 Three more metadata tables are to be added to the currently existing tables in BDRE. They are:
 
-### INSTALLED_PLUGINS
+##### INSTALLED_PLUGINS
 ![installed plugins](https://i.imgsafe.org/7861326.png)
 
 
 
-### PLUGIN_DEPENDENCY
+##### PLUGIN_DEPENDENCY
 ![plugin dependency](https://i.imgsafe.org/d03fe64.png)
 
-### PLUGIN_CONFIG
+##### PLUGIN_CONFIG
 ![plugin config](https://i.imgsafe.org/f8c7f60.png)
 
