@@ -20,3 +20,57 @@ This table contains information pertaining to a plugin. Each plugin is composed 
 2) A directory titled 'Files'. This directory contains file ranging from deploy/execution scripts, Java Source Files to JSPs.
 While installing a plugin, BDRE scans this table to get the information regarding the components of the plugin. For example, if a plugin contains a workflow-designer jsp fragment, a row in this corresponds to the path of the jsp file in the corresponding 'Files' directory. The config-group column in the table can take the following values for each plugin for example: 'wfd-jsp-frag','deploy-script','exec-script','action-node','locale-properties','ddls',etc.
 
+##### Structure of the plugin descriptor:
+
+{
+	"plugin-details": {
+		"plugin-name": "teradata"
+	},
+	"plugin-dependency": {
+		"dependency1": "minimal BDRE"
+	},
+	"plugin-config": {
+		"wfd-jsp-frag": "somefile/in/the/plugin/archive",
+		"deploy-script": "somefile/in/the/plugin/archive",
+		"exec-script": "somefile/in/the/plugin/archive"
+
+	},
+	"install": {
+		"fs": [{
+			"action": "FILECOPY",
+			"src": "somefile/in/the/plugin/archive",
+			"dest": "ud-ui/jsps/views/xx",
+			"chmod": "777",
+			"replace": true
+		}, {
+			"action": "FILECOPY",
+			"src": "somefile/in/the/plugin/archive2",
+			"dest": "ud-ui/jsps/views/xx2",
+			"chmod": "666",
+			"replace": false
+		}, {
+			"action": "FILECOPY",
+			"src": "somefile/in/the/plugin/archive3",
+			"dest": "ud-ui/jsps/views/xx3",
+			"chmod": "666",
+			"replace": false
+		}],
+		"metadata": [{
+			"action": "INSERT",
+			"tableName": "PROCESS_TYPE",
+			"data": [
+				"1,'rec1',0",
+				"2,'rec2',0"
+			]
+		}, {
+			"action": "INSERTORUPDATE",
+			"tableName": "WORKFLOW_TYPE",
+			"data": [
+				"1,'rec1',0",
+				"2,'rec2',0"
+			]
+		}]
+
+	},
+	"uninstall": {}
+}
