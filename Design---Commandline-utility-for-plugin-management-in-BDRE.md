@@ -44,7 +44,13 @@ While installing a plugin, BDRE scans this table to get the information regardin
 		}, {
 			"action": "FILECOPY",
 			"src": "somefile/in/the/plugin/archive2",
-			"dest": "~/bdre/bdre-scripts/deployment/",
+			"dest": "~/bdre/lib/",
+			"chmod": "666",
+			"replace": false
+		}, {
+			"action": "SCP",
+			"src": "somefile/in/the/plugin/archive2/",
+			"dest": "remote-ip/home/xxuser",
 			"chmod": "666",
 			"replace": false
 		}, {
@@ -61,7 +67,7 @@ While installing a plugin, BDRE scans this table to get the information regardin
 				"1,'rec1',0",
 				"2,'rec2',0"
 			]
-		}, {
+		},{
 			"action": "INSERTORUPDATE",
 			"tableName": "WORKFLOW_TYPE",
 			"data": [
