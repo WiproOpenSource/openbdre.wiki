@@ -18,7 +18,7 @@ This table contains the dependency information if any for each of the plugins pr
 This table contains information pertaining to a plugin. Each plugin is composed of two distinct components
 *  A plugin descriptor (plugin.json)
 *  A directory titled 'Files'. This directory contains files ranging from deploy/execution scripts, Java Source Files to JSPs.
-While installing a plugin, BDRE scans this table to get the information regarding the components of the plugin. For example, if a plugin contains a workflow-designer jsp fragment, a row in this corresponds to the path of this jsp fragment file. So when the workflow-designer pages is rendered, it can exactly know where to locate a particular jsp fragment by looking up this table under he config-group 'wfd-jsp-frag'. The config-group column in the table can take the following values for each plugin for example: 'wfd-jsp-frag','deploy-script','exec-script','action-node','locale-properties','ddls',etc.
+While installing a plugin, BDRE scans this table to get the information regarding the components of the plugin. For example, if a plugin contains a workflow-designer jsp fragment, a row in this corresponds to the path of this jsp fragment file. So when the workflow-designer pages is rendered, it can exactly know where to locate a particular jsp fragment by looking up this table under the config-group 'wfd-jsp-frag'. The config-group column in the table can take the following values for each plugin for example: 'wfd-jsp-frag','deploy-script','exec-script','action-node','locale-properties','ddls',etc.
 
 ##### Structure of the plugin descriptor:
 
