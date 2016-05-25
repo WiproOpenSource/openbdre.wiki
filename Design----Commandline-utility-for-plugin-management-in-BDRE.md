@@ -118,9 +118,8 @@ com.wipro.ats.bdre.plugin.InstallerMain has the following logic:
 4. Read the content of the json and use jackson/gson api to deserialize it to PluginDescriptor object
 5. if(installer.installDependencyCheck(pluginDescriptor)){
   boolean installSuccess = installer.executeInstall(pluginDescriptor);
-  if(installSuccess) installer.persistToMetadata(pluginDescriptor);
-   }
-
+  if(installSuccess) installer.persistToMetadata(pluginDescriptor);}
+ 
 com.wipro.ats.bdre.plugin.UninstallerMain has the following logic:
 
 1. Take the plugin-unique-id as a parameter.
@@ -129,5 +128,4 @@ com.wipro.ats.bdre.plugin.UninstallerMain has the following logic:
 4. Read the content of the json and use jackson/gson api to deserialize it to PluginDescriptor object
 5. if(uninstaller.uninstallDependencyCheck(pluginDescriptor)){
   boolean uninstallSuccess = uninstaller.executeUninstall(pluginDescriptor);
-  if(uninstallSuccess) uninstaller.resetMetadata(plugin-unique-id);
-   }
+  if(uninstallSuccess) uninstaller.resetMetadata(plugin-unique-id);  }
