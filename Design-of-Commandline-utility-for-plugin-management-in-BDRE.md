@@ -25,8 +25,8 @@ While installing a plugin, BDRE scans this table to get the information regardin
       {
 	"plugin-details": {
 		"plugin-name": "teradata",
-"plugin-version":"x.x.x",
-"uninstallable":true
+                "plugin-version":"x.x.x",
+                "uninstallable":true
 	},
 	"plugin-dependency": {
 		"dependencies": ["minimal BDRE"]
