@@ -86,7 +86,7 @@ java –cp plugin-loader.jar com.wipro.ats.bdre.plugin.InstallerMain td_plugin-1
 
 com.wipro.ats.bdre.plugin.InstallerMain
 com.wipro.ats.bdre.plugin.Installer contains three methods: 
-1) persistToMetadata(PluginDescriptorObject pdObj)
+1. persistToMetadata(PluginDescriptorObject pdObj)
 
 This method receives the plugin descriptor object and parses the information and writes to the database tables INSTALLED_PLUGINS,PLUGIN_DEPENDENCY,PLUGIN_CONFIG
-2) executeInstall(PluginDescriptorObject pdObj)
+2. executeInstall(PluginDescriptorObject pdObj)
