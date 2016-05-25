@@ -112,7 +112,10 @@ INSTALLED_PLUGINS,PLUGIN_DEPENDENCY,PLUGIN_CONFIG tables.
 
 com.wipro.ats.bdre.plugin.InstallerMain has the following logic:
 
-1. Takes path to the plugin zip file as a parameter.1. Extract the zip to ~/bdre/plugins/pluginName-pluginVersion (pluginName-pluginVersion is the plugin-unique-id in INSTALLED_PLUGINS).1. Verify the existence of the plugin-descriptor.json and error out if it doesn't exist.1. Read the content of the json and use jackson/gson api to deserialize it to PluginDescriptor object1. if(installer.installDependencyCheck(pluginDescriptor)){
+1. Takes path to the plugin zip file as a parameter.
+2. Extract the zip to ~/bdre/plugins/pluginName-pluginVersion (pluginName-pluginVersion is the plugin-unique-id in INSTALLED_PLUGINS).
+3. Verify the existence of the plugin-descriptor.json and error out if it doesn't exist.1. Read the content of the json and use jackson/gson api to deserialize it to PluginDescriptor object
+4. if(installer.installDependencyCheck(pluginDescriptor)){
   boolean installSuccess = installer.executeInstall(pluginDescriptor);
   if(installSuccess) installer.persistToMetadata(pluginDescriptor);
    }
