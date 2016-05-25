@@ -18,7 +18,8 @@ This table contains the dependency information if any for each of the plugins pr
 This table contains information pertaining to a plugin. Each plugin is composed of two distinct components
 *  A plugin descriptor (plugin.json)
 *  A directory titled 'Files'. This directory contains files ranging from deploy/execution scripts, Java Source Files to JSPs.
-While installing a plugin, BDRE scans this table to get the information regarding the components of the plugin. For example, if a plugin contains a workflow-designer jsp fragment, a row in this corresponds to the path of this jsp fragment file. So when the workflow-designer pages is rendered, it can exactly know where to locate a particular jsp fragment by looking up this table under the config-group 'wfd-jsp-frag'. The config-group column in the table can take the following values for each plugin for example: 'wfd-jsp-frag','deploy-script','exec-script','action-node','locale-properties','ddls',etc.
+While installing a plugin, BDRE scans this table to get the information regarding the components of the plugin. For example, if a plugin contains a workflow-designer jsp fragment, a row in this corresponds to the path of this jsp fragment file. So when the workflow-designer pages is rendered, it can exactly know where to locate a particular jsp fragment by looking up this table under the config-group 'wfd-jsp-frag'. One more example would be to load Java classes during run time. So when necessary, the code would fetch the necessary classes to be loaded for a given program, by checking the plugin_config table (eg:workflow-generator has to fetch a new ActionNode class by checking the plugin_config for properties with a config group of 'wgen-node')
+The config-group column in the table can take the following values for each plugin for example: 'wfd-jsp-frag','deploy-script','exec-script','action-node','locale-properties','ddls',etc.
 
 ##### Structure of the plugin descriptor:
 
@@ -32,21 +33,21 @@ While installing a plugin, BDRE scans this table to get the information regardin
 		"dependencies": ["minimal BDRE"]
 	},
 	"plugin-config": {
-		"wfd-jsp-frag": "md-ui/jsps/views/teradata.jsp",
-		"deploy-script": "~/bdre/bdre-scripts/deployment/teradata-deploy-script.sh",
-		"exec-script": "~/bdre/bdre-scripts/execution/teradata-exec-script.sh"
+		"wfd-jsp-frag": "~/bdre/plugins/md-ui/jsps/views/teradata.jsp",
+		"deploy-script": "~/bdre/plugins/bdre-scripts/deployment/teradata-deploy-script.sh",
+		"exec-script": "~/bdre/plugins/+bdre-scripts/execution/teradata-exec-script.sh"
 	},
 	"install": {
 		"fs": [{
 			"action": "FILECOPY",
 			"src": "somefile/in/the/plugin/archive",
-			"dest": "md-ui/jsps/views/xx",
+			"dest": "~/bdre/plugins/md-ui/jsps/views/xx",
 			"chmod": "777",
 			"replace": true
 		}, {
-			"action": "FILECOPY",
-			"src": "somefile/in/the/plugin/archive2",
-			"dest": "~/bdre/lib/",
+			"action": "LIBINSTALL",
+			"src": "somejar/in/the/plugin/archive2",
+			"dest": "~/bdre/plugins/lib/",
 			"chmod": "666",
 			"replace": false
 		}, {
