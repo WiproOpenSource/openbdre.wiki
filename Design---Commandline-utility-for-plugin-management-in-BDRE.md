@@ -24,7 +24,8 @@ While installing a plugin, BDRE scans this table to get the information regardin
 
       {
 	"plugin-details": {
-		"plugin-name": "teradata"
+		"plugin-name": "teradata",
+                "plugin-version":"x.x.x" 
 	},
 	"plugin-dependency": {
 		"dependency1": "minimal BDRE"
@@ -83,16 +84,26 @@ While installing a plugin, BDRE scans this table to get the information regardin
 ##### Command line utility
 
 java –cp plugin-loader.jar com.wipro.ats.bdre.plugin.InstallerMain td_plugin-1.zip
+plugin-loader.jar contains two classes:
+* com.wipro.ats.bdre.plugin.Installer
+* com.wipro.ats.bdre.plugin.InstallerMain
 
-com.wipro.ats.bdre.plugin.InstallerMain
-com.wipro.ats.bdre.plugin.Installer contains three methods: 
-1. public boolean installDependencyCheck(PluginDescriptorObject pdObj)
-This method reads the plugin descriptor object and finds if all the corresponding dependencies are installed already. Returns true if all dependencies are installed and false if otherwise.
+com.wipro.ats.bdre.plugin.Installer contains the following methods: 
+* public boolean installDependencyCheck(PluginDescriptorObject pdObj)
+This method reads the plugin descriptor object and finds if all the corresponding dependencies are installed already. Returns true if all dependencies are installed and false otherwise.
 
-2. public boolean executeInstall(PluginDescriptorObject pdObj)
+* public boolean executeInstall(PluginDescriptorObject pdObj)
 This method reads the install field of plugin descriptor object and executes the corresponding actions. Returns true if install is successful.
 
-3. public void persistToMetadata(PluginDescriptorObject pdObj)
-This method receives the plugin descriptor object and parses the information and writes to the database tables INSTALLED_PLUGINS,PLUGIN_DEPENDENCY,PLUGIN_CONFIG
+* public void persistToMetadata(PluginDescriptorObject pdObj)
+This method reads the plugin descriptor object and parses the information and writes to the database tables INSTALLED_PLUGINS,PLUGIN_DEPENDENCY,PLUGIN_CONFIG
 
-4. public boolean uninstallDependencyCheck(PluginDescriptorObject pdObj)
+* public boolean uninstallDependencyCheck(PluginDescriptorObject pdObj)
+This method reads the plugin descriptor object and finds if any of the corresponding dependencies are installed (entry in INSTALLED_PLUGINS indicates plugin is installed) . Returns false if any of the dependencies are installed and true otherwise.
+
+* public boolean executeUninstall(PluginDescriptorObject pdObj)
+This method reads the uninstall field of plugin descriptor object and executes the corresponding actions. Returns true if uninstall is successful.
+
+* public boolean removeMetadata(PluginDescriptorObject pdObj)
+This method reads the pluginDescriptor object and removes any metadata entries corresponding to the uninstalled plugin in 
+INSTALLED_PLUGINS,PLUGIN_DEPENDENCY,PLUGIN_CONFIG tables.
