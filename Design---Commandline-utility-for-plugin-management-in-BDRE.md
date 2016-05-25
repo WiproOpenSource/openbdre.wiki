@@ -83,10 +83,12 @@ While installing a plugin, BDRE scans this table to get the information regardin
 
 ##### Command line utility
 
-java –cp plugin-loader.jar com.wipro.ats.bdre.plugin.InstallerMain td_plugin-1.zip
-plugin-loader.jar contains two classes:
+java –cp plugin-loader.jar com.wipro.ats.bdre.plugin.InstallerMain pluginName-pluginVersion.zip
+plugin-loader.jar contains following classes:
 * com.wipro.ats.bdre.plugin.Installer
 * com.wipro.ats.bdre.plugin.InstallerMain
+* com.wipro.ats.bdre.plugin.UninstallerMain
+* com.wipro.ats.bdre.plugin.PluginDescriptor
 
 com.wipro.ats.bdre.plugin.Installer contains the following methods: 
 * public boolean installDependencyCheck(PluginDescriptorObject pdObj)
@@ -101,9 +103,31 @@ This method reads the plugin descriptor object and parses the information and wr
 * public boolean uninstallDependencyCheck(PluginDescriptorObject pdObj)
 This method reads the plugin descriptor object and finds if any of the corresponding dependencies are installed (entry in INSTALLED_PLUGINS indicates plugin is installed) . Returns false if any of the dependencies are installed and true otherwise.
 
-* public boolean executeUninstall(PluginDescriptorObject pdObj)
+* public boolean executeUninstall(String pluginUniqueId)
 This method reads the uninstall field of plugin descriptor object and executes the corresponding actions. Returns true if uninstall is successful.
 
-* public boolean removeMetadata(PluginDescriptorObject pdObj)
+* public boolean resetMetadata(String pluginUniqueId)
 This method reads the pluginDescriptor object and removes any metadata entries corresponding to the uninstalled plugin in 
 INSTALLED_PLUGINS,PLUGIN_DEPENDENCY,PLUGIN_CONFIG tables.
+
+com.wipro.ats.bdre.plugin.InstallerMain has the following logic:
+
+1)Takes path to the plugin zip file as a parameter
+2)Extract the zip to ~/bdre/plugins/pluginName-pluginVersion (pluginName-pluginVersion is the plugin-unique-id in      INSTALLED_PLUGINS).
+3)Verify the existence of the plugin-descriptor.json and error out if it doesn't exist.
+4)Read the content of the json and use jackson/gson api to deserialize it to PluginDescriptor object
+5)if(installer.installDependencyCheck(pluginDescriptor)){
+  boolean installSuccess = installer.executeInstall(pluginDescriptor);
+  if(installSuccess) installer.persistToMetadata(pluginDescriptor);
+   }
+
+com.wipro.ats.bdre.plugin.UninstallerMain has the following logic:
+
+1)Take the plugin-unique-id as a parameter.
+2)Verify that the plugin directory exists inside ~/bdre/plugins by checking with the plugin-unique-id as directory name and errors out otherwise.
+3)Verify the existence of the plugin-descriptor.json and error out if it doesn't exist.
+4)Read the content of the json and use jackson/gson api to deserialize it to PluginDescriptor object
+5)if(uninstaller.uninstallDependencyCheck(pluginDescriptor)){
+  boolean uninstallSuccess = uninstaller.executeUninstall(pluginDescriptor);
+  if(uninstallSuccess) uninstaller.resetMetadata(plugin-unique-id);
+   }
