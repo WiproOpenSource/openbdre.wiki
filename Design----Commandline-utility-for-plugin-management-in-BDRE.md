@@ -114,19 +114,20 @@ com.wipro.ats.bdre.plugin.InstallerMain has the following logic:
 
 1. Takes path to the plugin zip file as a parameter.
 2. Extract the zip to ~/bdre/plugins/pluginName-pluginVersion (pluginName-pluginVersion is the plugin-unique-id in INSTALLED_PLUGINS).
-3. Verify the existence of the plugin-descriptor.json and error out if it doesn't exist.1. Read the content of the json and use jackson/gson api to deserialize it to PluginDescriptor object
-4. if(installer.installDependencyCheck(pluginDescriptor)){
+3. Verify the existence of the plugin-descriptor.json and error out if it doesn't exist.
+4. Read the content of the json and use jackson/gson api to deserialize it to PluginDescriptor object
+5. if(installer.installDependencyCheck(pluginDescriptor)){
   boolean installSuccess = installer.executeInstall(pluginDescriptor);
   if(installSuccess) installer.persistToMetadata(pluginDescriptor);
    }
 
 com.wipro.ats.bdre.plugin.UninstallerMain has the following logic:
 
-1)Take the plugin-unique-id as a parameter.
-2)Verify that the plugin directory exists inside ~/bdre/plugins by checking with the plugin-unique-id as directory name and errors out otherwise.
-3)Verify the existence of the plugin-descriptor.json and error out if it doesn't exist.
-4)Read the content of the json and use jackson/gson api to deserialize it to PluginDescriptor object
-5)if(uninstaller.uninstallDependencyCheck(pluginDescriptor)){
+1. Take the plugin-unique-id as a parameter.
+2. Verify that the plugin directory exists inside ~/bdre/plugins by checking with the plugin-unique-id as directory name and errors out otherwise.
+3. Verify the existence of the plugin-descriptor.json and error out if it doesn't exist.
+4. Read the content of the json and use jackson/gson api to deserialize it to PluginDescriptor object
+5. if(uninstaller.uninstallDependencyCheck(pluginDescriptor)){
   boolean uninstallSuccess = uninstaller.executeUninstall(pluginDescriptor);
   if(uninstallSuccess) uninstaller.resetMetadata(plugin-unique-id);
    }
