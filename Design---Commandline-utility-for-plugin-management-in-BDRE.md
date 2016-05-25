@@ -16,8 +16,8 @@ This table contains the dependency information if any for each of the plugins pr
 ![plugin config](https://i.imgsafe.org/f8c7f60.png)
 
 This table contains information pertaining to a plugin. Each plugin is composed of two distinct components
-1) A plugin descriptor (plugin.json)
-2) A directory titled 'Files'. This directory contains files ranging from deploy/execution scripts, Java Source Files to JSPs.
+*  A plugin descriptor (plugin.json)
+*  A directory titled 'Files'. This directory contains files ranging from deploy/execution scripts, Java Source Files to JSPs.
 While installing a plugin, BDRE scans this table to get the information regarding the components of the plugin. For example, if a plugin contains a workflow-designer jsp fragment, a row in this corresponds to the path of the jsp file in the corresponding 'Files' directory. The config-group column in the table can take the following values for each plugin for example: 'wfd-jsp-frag','deploy-script','exec-script','action-node','locale-properties','ddls',etc.
 
 ##### Structure of the plugin descriptor:
@@ -112,11 +112,7 @@ INSTALLED_PLUGINS,PLUGIN_DEPENDENCY,PLUGIN_CONFIG tables.
 
 com.wipro.ats.bdre.plugin.InstallerMain has the following logic:
 
-1)Takes path to the plugin zip file as a parameter
-2)Extract the zip to ~/bdre/plugins/pluginName-pluginVersion (pluginName-pluginVersion is the plugin-unique-id in      INSTALLED_PLUGINS).
-3)Verify the existence of the plugin-descriptor.json and error out if it doesn't exist.
-4)Read the content of the json and use jackson/gson api to deserialize it to PluginDescriptor object
-5)if(installer.installDependencyCheck(pluginDescriptor)){
+1. Takes path to the plugin zip file as a parameter.1. Extract the zip to ~/bdre/plugins/pluginName-pluginVersion (pluginName-pluginVersion is the plugin-unique-id in INSTALLED_PLUGINS).1. Verify the existence of the plugin-descriptor.json and error out if it doesn't exist.1. Read the content of the json and use jackson/gson api to deserialize it to PluginDescriptor object1. if(installer.installDependencyCheck(pluginDescriptor)){
   boolean installSuccess = installer.executeInstall(pluginDescriptor);
   if(installSuccess) installer.persistToMetadata(pluginDescriptor);
    }
