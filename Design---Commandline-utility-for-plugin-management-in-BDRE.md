@@ -86,7 +86,13 @@ java –cp plugin-loader.jar com.wipro.ats.bdre.plugin.InstallerMain td_plugin-1
 
 com.wipro.ats.bdre.plugin.InstallerMain
 com.wipro.ats.bdre.plugin.Installer contains three methods: 
-1. persistToMetadata(PluginDescriptorObject pdObj)
+1. public boolean installDependencyCheck(PluginDescriptorObject pdObj)
+This method reads the plugin descriptor object and finds if all the corresponding dependencies are installed already. Returns true if all dependencies are installed and false if otherwise.
 
+2. public boolean executeInstall(PluginDescriptorObject pdObj)
+This method reads the install field of plugin descriptor object and executes the corresponding actions. Returns true if install is successful.
+
+3. public void persistToMetadata(PluginDescriptorObject pdObj)
 This method receives the plugin descriptor object and parses the information and writes to the database tables INSTALLED_PLUGINS,PLUGIN_DEPENDENCY,PLUGIN_CONFIG
-2. executeInstall(PluginDescriptorObject pdObj)
+
+4. public boolean uninstallDependencyCheck(PluginDescriptorObject pdObj)
