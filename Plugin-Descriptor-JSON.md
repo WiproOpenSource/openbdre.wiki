@@ -1,4 +1,4 @@
-Following is the high level json schema
+Following is the high level json schema. Generate equivalent Java bean using http://www.jsonschema2pojo.org/
 
 
 ```javascript
