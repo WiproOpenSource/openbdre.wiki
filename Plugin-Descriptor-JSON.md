@@ -1,14 +1,29 @@
+Following is the high level json schema
+
+
 ```javascript
 {
   "plugin-details": {
-    "name": "blah"
+    "plugin-id": "td-support",
+    "name": "Teradata Support",
+    "description": "This plugin adds Teradata Support",
+    "version": 1,
+    "author": "John Doe",
+    "plugin-website": "http://bdreplugin.com",
+    "uninstallable": true
   },
-  "plugin-dependency": {
-    "blah": "blah"
-  },
-  "plugin-config": {
-    "blah": "blah"
-  },
+  "plugin-dependency": [
+    {
+      "plugin-id": "minimal",
+      "version": 10,
+      "version-level": ">="
+    },
+    {
+      "plugin-id": "semantic-support",
+      "version": 10,
+      "version-level": "="
+    }
+  ],
   "install": {
     "fs": [
       [
