@@ -27,11 +27,11 @@ Following is the high level json schema. Generate equivalent Java bean using htt
   "install": {
     "fs": [
       [
-        "FILECOPY",
-        "somefile/in/the/plugin/archive",
-        "ud-ui/jsps/views/xx",
-        "777",
-        true
+        "action":"FILECOPY",
+        "sourceLocation":"somefile/in/the/plugin/archive",
+        "destinationLocation":"ud-ui/jsps/views/xx",
+        "permission":"777",
+        "copy":true
       ],
       [
         "FILECOPY",
