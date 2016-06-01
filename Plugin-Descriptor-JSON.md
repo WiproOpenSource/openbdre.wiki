@@ -3,25 +3,25 @@ Following is the high level json schema. Generate equivalent Java bean using htt
 
 ```javascript
 {
-  "plugin-details": {
-    "plugin-id": "td-support",
+  "pluginDetails": {
+    "pluginId": "td-support",
     "name": "Teradata Support",
     "description": "This plugin adds Teradata Support",
     "version": 1,
     "author": "John Doe",
-    "plugin-website": "http://bdreplugin.com",
+    "pluginWebsite": "http://bdreplugin.com",
     "uninstallable": true
   },
-  "plugin-dependency": [
+  "pluginDependency": [
     {
-      "plugin-id": "minimal",
+      "pluginId": "minimal",
       "version": 10,
-      "version-level": ">="
+      "versionLevel": ">="
     },
     {
-      "plugin-id": "semantic-support",
+      "pluginId": "semantic-support",
       "version": 10,
-      "version-level": "="
+      "versionLevel": "="
     }
   ],
   "install": {
@@ -34,18 +34,18 @@ Following is the high level json schema. Generate equivalent Java bean using htt
         "copy":true
       ],
       [
-        "FILECOPY",
-        "somefile/in/the/plugin/archive",
-        "ud-ui/jsps/views/xx",
-        "777",
-        true
+        "action":"FILECOPY",
+        "sourceLocation":"somefile/in/the/plugin/archive",
+        "destinationLocation""ud-ui/jsps/views/xx",
+        "permission":"777",
+        "copy":true
       ],
       [
-        "FILECOPY",
-        "somefile/in/the/plugin/archive",
-        "ud-ui/jsps/views/xx",
-        "777",
-        true
+        "action":"FILECOPY",
+        "sourceLocation":"somefile/in/the/plugin/archive",
+        "destinationLocation""ud-ui/jsps/views/xx",
+        "permission":"777",
+        "copy":true
       ]
     ],
     "metadata": {
