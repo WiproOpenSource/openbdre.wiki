@@ -27,19 +27,19 @@ Nested fields are also supported in JSON and XML formats. The following images i
 
 1) Select a source configuration and corresponding topic on the left side of the screen.
 
-![msg_wizard_1](/uploads/f0283c046608e61e3ea5f12b4cb9b20c/msg_wizard_1.JPG)
+![msg_wizard_1](https://github.com/sriharshaboda/openbdre.documentation/blob/master/msg_wizard_1.JPG)
 
 2) On the right side of the screen, provide the necessary input like Message Name (person_details), Use default Message (No), Message format (JSON).
 
-![msg_wizard_1a](/uploads/4c406e99fb595b7815f588c15f28d23d/msg_wizard_1a.JPG)
+![msg_wizard_1a](https://github.com/sriharshaboda/openbdre.documentation/blob/master/msg_wizard_1a.JPG)
 
-3) Click 'next' to navigate to the next screen of the wizard. And upload a [sample.json](/uploads/9b3c6f5fa71dc65c865fbc94f0985640/sample.json) and click on Upload file button.
+3) Click 'next' to navigate to the next screen of the wizard. And upload a [sample.json](https://github.com/sriharshaboda/openbdre.documentation/blob/master/sample.json) and click on Upload file button.
 
-![msg_wizard_2](/uploads/4d3f302eadc47150454e9b0d003751fc/msg_wizard_2.JPG)
+![msg_wizard_2](https://github.com/sriharshaboda/openbdre.documentation/blob/master/msg_wizard_2.JPG)
 
 4)Click 'next' to navigate to the next screen of the wizard, it shows a list of all the fields and their datatypes are automatically inferred. You can add/modify/remove the fields or their datatypes using the edit, add new record and trash buttons.
 
-![msg_wizard_3](/uploads/2e87e4bfdc19a21aece0200011c93b19/msg_wizard_3.JPG)
+![msg_wizard_3](https://github.com/sriharshaboda/openbdre.documentation/blob/master/msg_wizard_3.JPG)
 
 
 
