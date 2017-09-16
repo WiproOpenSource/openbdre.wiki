@@ -6,11 +6,11 @@ This section allows the user to define the sources for the Streaming data. The s
 Under Stream Jobs tab, click on 'Source Configuration'. This lists down all the existing connections defined so far. To create a new connection, follow these steps:
 Click on Create Connection button.
 
-![source_connections](/uploads/5e5543260ed329692c3f4fb7a6821f07/source_connections.JPG)
+![source_connections](https://github.com/sriharshaboda/openbdre.documentation/blob/master/source_connections.JPG)
 
 Choose a source from the dropdown view:
 
-![source_dropdown](/uploads/3471d4adf7a14f7486ae7ab4ea765bb8/source_dropdown.JPG)
+![source_dropdown](https://github.com/sriharshaboda/openbdre.documentation/blob/master/source_dropdown.JPG)
 
 Provide the source related configuration and click on 'Create Connection'
 
