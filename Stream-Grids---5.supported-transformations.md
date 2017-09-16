@@ -52,7 +52,7 @@ Does what the name suggests. Gives common subset of data across multiple streams
 
 **Window**
 
-Converts a regular DStream to a window DStream. User can choose between a fixed or sliding window and has to provide the window and sliding duration(has to be a multiple of batch duration).
+Converts a regular DStream to a window DStream. User can choose between a fixed or sliding window and has to provide the window and sliding duration(has to be a multiple of batch duration in milliseconds).
 
 ![trans-window](https://github.com/sriharshaboda/openbdre.documentation/blob/master/trans-window.png)
 
@@ -87,7 +87,7 @@ Similar to Map function above. Contains two options, FlatMap and FlatMapToPair a
 
 **Reduce/ReduceByKey**
 
-Similar to above, user has to provide FQCN of implementing class and the jar containing it. Also supports ReduceByWindow & ReduceByKeyAndWindow. Hence accepts window/slide duration. For details on how to implement a custom Map function refer to 'transform' method signature in interface transformations.Transformation.java
+Similar to above, user has to provide FQCN of implementing class and the jar containing it. Also supports ReduceByWindow & ReduceByKeyAndWindow. Hence accepts window/slide duration(in milliseconds). For details on how to implement a custom Map function refer to 'transform' method signature in interface transformations.Transformation.java
 (Source code location: openbdre/spark-streaming/src/main/java/transformations/Transformation.java)
 
 
@@ -103,7 +103,7 @@ Two types:
 
 Window Deduplication:
 
-Eliminates duplicates over a period of time (window duration). User to provide the column to check for deduplication and duration to hold the state for duplicate checking.
+Eliminates duplicates over a period of time (window duration in milliseconds). User to provide the column to check for deduplication and duration to hold the state for duplicate checking.
 
 ![trans_wi_dedup](https://github.com/sriharshaboda/openbdre.documentation/blob/master/trans_wi_dedup.png)
 
