@@ -2,7 +2,7 @@ Stream Grids provides for a way to broadcast data from external stores into Stre
 
 First click on the broadcast button inside the 'Create Workflow' page.
 
-![broadcast-1](/uploads/cbe09e98cc05772d2c1156cc34bd8fd7/broadcast-1.png)
+![broadcast-1](https://github.com/sriharshaboda/openbdre.documentation/blob/master/broadcast-1.png)
 
 Then input the following details:
 HBase connection name (persistent store conn. name), table name, column family name, column qualifier name, and a broadcast identifier that uniquely identifies this broadcast information (which can be later used in transformations like Enricher)
