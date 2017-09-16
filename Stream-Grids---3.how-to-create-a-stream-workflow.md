@@ -37,7 +37,7 @@ Nested fields are also supported in JSON and XML formats. The following images i
 
 ![msg_wizard_2](https://github.com/sriharshaboda/openbdre.documentation/blob/master/msg_wizard_2.JPG)
 
-4)Click 'next' to navigate to the next screen of the wizard, it shows a list of all the fields and their datatypes are automatically inferred. You can add/modify/remove the fields or their datatypes using the edit, add new record and trash buttons.
+4) Click 'next' to navigate to the next screen of the wizard, it shows a list of all the fields and their datatypes are automatically inferred. You can add/modify/remove the fields or their datatypes using the edit, add new record and trash buttons.
 
 ![msg_wizard_3](https://github.com/sriharshaboda/openbdre.documentation/blob/master/msg_wizard_3.JPG)
 
