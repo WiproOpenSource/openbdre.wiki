@@ -6,15 +6,15 @@ This section allows the user to define the sources for the Streaming data. The s
 Under Stream Jobs tab, click on 'Source Configuration'. This lists down all the existing connections defined so far. To create a new connection, follow these steps:
 Click on Create Connection button.
 
-![source_connections](https://github.com/sriharshaboda/openbdre.documentation/blob/master/source_connections.JPG)
+![source_connections](https://github.com/sriharshaboda/openbdre.documentation/blob/master/source%20connections.JPG)
 
 Choose a source from the dropdown view:
 
-![source_dropdown](https://github.com/sriharshaboda/openbdre.documentation/blob/master/source_dropdown.JPG)
+![source_dropdown](https://github.com/sriharshaboda/openbdre.documentation/blob/master/source%20dropdown.JPG)
 
 Provide the source related configuration and click on 'Create Connection'
 
-![kafka_properties](/uploads/54e0922dd72219b8babe4fbf84f75556/kafka_properties.JPG)
+![kafka_properties](https://github.com/sriharshaboda/openbdre.documentation/blob/master/kafka%20properties.JPG)
 
 This adds the connection to the list of connections displayed earlier.
 
