@@ -4,7 +4,7 @@ Following are the list of supported transformations in Stream Grids.
 
 You can provide multiple conditions combined by AND or OR logic by clicking on the + button for every new condition.
 
-![trans-filter](/uploads/a12d34f99bb5cf54051210dc26cd71dc/trans-filter.png)
+![trans-filter](https://github.com/sriharshaboda/openbdre.documentation/blob/master/trans-filter.png)
 
 **Union**
 
@@ -14,37 +14,37 @@ No further user input is required for this operator. User can pass multiple stre
 
 This is to print a given sample number of records in a given batch. Give input for number of records to print.
 
-![trans-take](/uploads/ff684ac2a05666bf19eb2ab363e40bbe/trans-take.png)
+![trans-take](https://github.com/sriharshaboda/openbdre.documentation/blob/master/trans-take.png)
 
 **Persist**
 
 This is to change the persistence mechanism of DStreams.
 
-![trans-persist](/uploads/9c6d1c1502c18753f167dbf55ce270c4/trans-persist.png)
+![trans-persist](https://github.com/sriharshaboda/openbdre.documentation/blob/master/trans-persist.png)
 
 **Repartition**
 
 This is to change the number of partitions of the the DStream, partitions are a way to configure parallelism
 
-![trans-repart](/uploads/773c5a076fc2c51dc89d105f90956886/trans-repart.png)
+![trans-repart](https://github.com/sriharshaboda/openbdre.documentation/blob/master/trans-repart.png)
 
 **Join**
 
 User can join multiple streams using this operator. User is required to provide joining column and one or more of output columns for each Stream and also the type of Join (inner/outer etc.)
 
-![join](/uploads/b824c1b2459ad338cdc3a637b510c7a3/join.JPG)
+![join](https://github.com/sriharshaboda/openbdre.documentation/blob/master/join.JPG)
 
 **Sort**
 
 Provide the column based on which the streaming data needs to be sorted and the corresponding order (asc/desc).
 
-![trans-sort](/uploads/a37d50658bc71221a017a49715167aee/trans-sort.png)
+![trans-sort](https://github.com/sriharshaboda/openbdre.documentation/blob/master/trans-sort.png)
 
 **Aggregation**
 
 Using this operator you can do multiple aggregations like min,max,mean,count etc all in one transformation. You can add more by clicking on the + button.
 
-![trans-aggr](/uploads/50335efa95bc189ac2980661cb44ae80/trans-aggr.png)
+![trans-aggr](https://github.com/sriharshaboda/openbdre.documentation/blob/master/trans-aggr.png)
 
 **Intersection**
 
@@ -54,7 +54,7 @@ Does what the name suggests. Gives common subset of data across multiple streams
 
 Converts a regular DStream to a window DStream. User can choose between a fixed or sliding window and has to provide the window and sliding duration(has to be a multiple of batch duration).
 
-![trans-window](/uploads/c6123c006f6232761c1d86988f1771cd/trans-window.png)
+![trans-window](https://github.com/sriharshaboda/openbdre.documentation/blob/master/trans-window.png)
 
 **Count**
 
@@ -69,21 +69,21 @@ Filters out duplicate records in the stream and emits only unique records. No us
 Support to add a custom map function. Executor Plugin takes the FQCN of the custom Map class and Upload jar takes the custom jar which contains the above class. For details on how to implement a custom Map function refer to 'transform' method signature in interface transformations.Transformation.java
 (Source code location: openbdre/spark-streaming/src/main/java/transformations/Transformation.java)
 
-![trans-map](/uploads/b319e464c1182e6fe97bc83725ac0e73/trans-map.png)
+![trans-map](https://github.com/sriharshaboda/openbdre.documentation/blob/master/trans-map.png)
 
 
 **MapToPair**
 
 This transformation changes a DStream<V> to DStream<K,V>. Accepts a custom function which returns a DStream<K,V>. Can also assign one of the columns of current stream as a Key for the paired DStream.
 
-![trans-map2pair](/uploads/f371c53b4cbf41dd439f6be3c8d4a7cd/trans-map2pair.png)
+![trans-map2pair](https://github.com/sriharshaboda/openbdre.documentation/blob/master/trans-map2pair.png)
 
 **Flatmap**
 
 Similar to Map function above. Contains two options, FlatMap and FlatMapToPair and accepts FQCN and corresponding jar as input. For details on how to implement a custom FlatMap function refer to 'transform' method signature in interface transformations.Transformation.java
 (Source code location: openbdre/spark-streaming/src/main/java/transformations/Transformation.java)
 
-![trans-flatmap](/uploads/95934ccdf22a94228319d808e431d70f/trans-flatmap.png)
+![trans-flatmap](https://github.com/sriharshaboda/openbdre.documentation/blob/master/trans-flatmap.png)
 
 **Reduce/ReduceByKey**
 
@@ -91,7 +91,7 @@ Similar to above, user has to provide FQCN of implementing class and the jar con
 (Source code location: openbdre/spark-streaming/src/main/java/transformations/Transformation.java)
 
 
-![reduce](/uploads/cb26c37165b9e2ebfe3e8ba332ded6c9/reduce.png)
+![reduce](https://github.com/sriharshaboda/openbdre.documentation/blob/master/reduce.png)
 
 **Group/GroupByKey**
 
@@ -105,13 +105,13 @@ Window Deduplication:
 
 Eliminates duplicates over a period of time (window duration). User to provide the column to check for deduplication and duration to hold the state for duplicate checking.
 
-![trans_wi_dedup](/uploads/8f2575954b48b66eb67925570ea58885/trans_wi_dedup.png)
+![trans_wi_dedup](https://github.com/sriharshaboda/openbdre.documentation/blob/master/trans_wi_dedup.png)
 
 HBase Deduplication:
 
 Eliminates duplicates by looking up a HBase table, if any of the records in current batch of stream are already present in the given HBase table, those records are filtered out. User to input the field in source stream schema which needs to be looked for duplicates and HBase persistent store connection name and the HBase table.
 
-![trans_hbase_dedup](/uploads/80007f1cf8a68e4c70e2ec384272e4ce/trans_hbase_dedup.png)
+![trans_hbase_dedup](https://github.com/sriharshaboda/openbdre.documentation/blob/master/trans_hbase_dedup.png)
 
 **Enricher**
 
@@ -120,11 +120,11 @@ https://gitlab.com/bdre/documentation/wikis/stream-grids---how-to-lookup-from-ex
 
 User needs to provide the field of source stream and corresponding broadcast identifier to handle external lookups.
 
-![enricher](/uploads/2d5d55756601495bbafba843f4b91366/enricher.png)
+![enricher](https://github.com/sriharshaboda/openbdre.documentation/blob/master/enricher.png)
 
 **Custom**
 
 To write your own Custom transformation to handle some business logic, user would have to provide FQCN of implementing class and the jar containing it. For details on how to implement a custom function refer to 'transform' method signature in interface transformations.Transformation.java
 (Source code location: openbdre/spark-streaming/src/main/java/transformations/Transformation.java)
 
-![custom](/uploads/dec3060af1b6305fb219d7f1201dfb43/custom.png)
+![custom](https://github.com/sriharshaboda/openbdre.documentation/blob/master/custom.png)
