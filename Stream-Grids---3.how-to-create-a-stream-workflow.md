@@ -101,6 +101,6 @@ Similarly we can create workflows with complexity varying from above example to 
 
 ![lta_1](https://github.com/sriharshaboda/openbdre.documentation/blob/master/lta_1.png)
 
-![bts__](https://github.com/sriharshaboda/openbdre.documentation/blob/master/bts__.png)
+![bts_1](https://github.com/sriharshaboda/openbdre.documentation/blob/master/bts_1.png)
 
 
