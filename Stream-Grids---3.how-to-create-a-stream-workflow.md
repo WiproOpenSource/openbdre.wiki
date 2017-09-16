@@ -49,15 +49,15 @@ This section allows the user to define the target for the Streaming data. Data w
 Under Stream Jobs tab, click on 'Sink Configuration'. This lists down all the existing connections defined so far. To create a new connection, follow these steps:
 Click on Create Connection button.
 
-![persistent_store](/uploads/18a29531262bdedb354d52d3259ad786/persistent_store.png)
+![persistent_store](https://github.com/sriharshaboda/openbdre.documentation/blob/master/persistent_store.png)
 
 Choose a persistent store/sink from the dropdown view:
 
-![persistent_store_2](/uploads/9224618eacfd0f18772a764fd1d0a69f/persistent_store_2.png)
+![persistent_store_2](https://github.com/sriharshaboda/openbdre.documentation/blob/master/persistent_store_2.png)
 
 Provide the sink related configuration and click on 'Create Connection'
 
-![persistent_store_3](/uploads/186c786fcb41ab8f33b358d8814e0ca7/persistent_store_3.png)
+![persistent_store_2a](https://github.com/sriharshaboda/openbdre.documentation/blob/master/persistent_store_2a.png)
 
 This adds the connection to the list of connections displayed earlier.
 
@@ -67,40 +67,40 @@ You can repeat the same process for configuring an emitter also.
 
 Now we have created all the prerequisites needed to create a simple workflow. (1 source, 1 message, 1 persistent store). Let's create a simple workflow now. To do the same, click on 'Create Workflow' under 'Stream Jobs' tab.
 
-![workflow_1](/uploads/012f140a6b87e5790ff6025b2b4da8ee/workflow_1.png)
+![workflow_1](https://github.com/sriharshaboda/openbdre.documentation/blob/master/workflow_1.png)
 
 You will be redirected to a grid, where you can drag and drop source/transformation/emitter/persistent store operators and join them.
 
-![workflow_2](/uploads/74df2192ebfbef6cc28ba24bbedbd8a4/workflow_2.png)
+![workflow_2](https://github.com/sriharshaboda/openbdre.documentation/blob/master/workflow_2.png)
 
 Choose one of each source(Kafka)/transformation(Filter)/persistent store(Hive).
 
-![workflow_3](/uploads/de164ca6c632e007733744db95b33afa/workflow_3.png)
+![workflow_3](https://github.com/sriharshaboda/openbdre.documentation/blob/master/workflow_3.png)
 
 Now link the operators.
 
-![workflow_4](/uploads/00d6643d9b46fd265152341ffac0f4a3/workflow_4.png)
+![workflow_4](https://github.com/sriharshaboda/openbdre.documentation/blob/master/workflow_4.png)
 
 Double click on the source now to configure it. Choose the message you created earlier to link this source with the message.
 
-![workflow_5](/uploads/760193221f9d5694ec8a59c0d3c40e17/workflow_5.png)
+![workflow_5](https://github.com/sriharshaboda/openbdre.documentation/blob/master/workflow_5.png)
 
 Now double click on the Filter node, to configure the filter criterion, as shown below. Click save.
 
-![workflow_6](/uploads/051a1d17eb5a57d7f691b8fb03af668f/workflow_6.png)
+![workflow_6](https://github.com/sriharshaboda/openbdre.documentation/blob/master/workflow_6.png)
 
 Now double click on the Persistent Store node to configure it and choose the corresponding connection we created and related configuration.Click save.
 
-![workflow_7](/uploads/3a2eb2cc094967eed7392c308adfc54f/workflow_7.png)
+![workflow_6a](https://github.com/sriharshaboda/openbdre.documentation/blob/master/workflow_6a.png)
 
 Now we have setup our workflow. Click on Actions->Go to Workflow page. This will redirect to a dashboard containing all stream workflows created in the cluster so far.
 
-![workflow_7](/uploads/97e3cd100ad7bcc2fe1afc3243b5a03f/workflow_7.png)
+![workflow_7](https://github.com/sriharshaboda/openbdre.documentation/blob/master/workflow_7.png)
 
 Similarly we can create workflows with complexity varying from above example to a workflow containing multiple sources/transformations/persistent stores. A few examples of complex workflows can look like this:
 
-![lta_1](/uploads/15da7b2383e8ad9831bcaee3c9905404/lta_1.png)
+![lta_1](https://github.com/sriharshaboda/openbdre.documentation/blob/master/lta_1.png)
 
-![bts__](/uploads/fb7a90510d6bd228f0dee4794e6535d2/bts__.png)
+![bts__](https://github.com/sriharshaboda/openbdre.documentation/blob/master/bts__.png)
 
 
