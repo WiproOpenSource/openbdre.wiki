@@ -7,7 +7,7 @@ First click on the broadcast button inside the 'Create Workflow' page.
 Then input the following details:
 HBase connection name (persistent store conn. name), table name, column family name, column qualifier name, and a broadcast identifier that uniquely identifies this broadcast information (which can be later used in transformations like Enricher)
 
-![broadcast](/uploads/a311adc5072f25fa0dee6f4df65f6806/broadcast.png)
+![broadcast](https://github.com/sriharshaboda/openbdre.documentation/blob/master/broadcast.png)
 
 To add more broadcast data, click on the + button and repeat the same procedure. Finally click save.
 
